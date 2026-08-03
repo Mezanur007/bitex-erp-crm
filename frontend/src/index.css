@@ -1,0 +1,45 @@
+@import 'frappe-ui/style.css';
+
+@layer components {
+  .prose-f {
+    @apply break-all
+			max-w-none
+			prose
+			prose-code:break-all
+			prose-code:whitespace-pre-wrap
+			prose-img:border
+			prose-img:rounded-lg
+			prose-sm
+			prose-table:table-fixed
+			prose-td:border
+			prose-td:border-outline-gray-2
+			prose-td:p-2
+			prose-td:relative
+			prose-th:bg-surface-gray-2
+			prose-th:border
+			prose-th:border-outline-gray-2
+			prose-th:p-2
+			prose-th:relative;
+  }
+
+  /* RTL: grid flows right-to-left, first column (checkbox) on the right */
+  [dir='rtl'] .crm-list-view .grid.space-x-4 > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1;
+  }
+
+  [dir='rtl'] .crm-list-view .space-x-2 > :not([hidden]) ~ :not([hidden]) {
+    --tw-space-x-reverse: 1;
+  }
+
+  /* Checkbox wrapper: padding towards left (Email column side) */
+  [dir='rtl'] .crm-list-view .grid.space-x-4 > .w-fit.pr-2 {
+    padding-right: 0;
+    padding-left: 0.5rem;
+  }
+
+  /* Checkbox input margin towards Email column */
+  [dir='rtl'] .crm-list-view input[type='checkbox'] {
+    margin-right: 0 !important;
+    margin-left: var(--checkbox-right-margin) !important;
+  }
+}
