@@ -39,7 +39,11 @@ class BITEXCRMDeskPage {
 		});
 
 		this.on_message = this.handle_message.bind(this);
+		this.on_desk_link_click = this.handle_desk_link_click.bind(this);
+		this.on_popstate = this.handle_popstate.bind(this);
 		window.addEventListener("message", this.on_message);
+		document.addEventListener("click", this.on_desk_link_click, true);
+		window.addEventListener("popstate", this.on_popstate);
 	}
 
 	show() {
@@ -57,13 +61,17 @@ class BITEXCRMDeskPage {
 	}
 
 	get_route_option(key) {
+		const url_value = new URL(window.location.href).searchParams.get(key);
+		if (url_value !== null) {
+			return this.decode_option(url_value);
+		}
+
 		const route_value = frappe.route_options?.[key];
 		if (route_value !== undefined && route_value !== null) {
 			return this.decode_option(route_value);
 		}
 
-		const url_value = new URL(window.location.href).searchParams.get(key);
-		return url_value === null ? null : this.decode_option(url_value);
+		return null;
 	}
 
 	normalize_crm_path(value) {
@@ -143,6 +151,66 @@ class BITEXCRMDeskPage {
 		}
 	}
 
+	handle_desk_link_click(event) {
+		if (
+			event.defaultPrevented ||
+			event.button > 0 ||
+			event.metaKey ||
+			event.ctrlKey ||
+			event.shiftKey ||
+			event.altKey
+		) {
+			return;
+		}
+
+		const link = event.target.closest?.('a[href*="/desk/bitex-crm"]');
+		if (!link) return;
+
+		let url;
+		try {
+			url = new URL(link.href, window.location.origin);
+		} catch {
+			return;
+		}
+
+		if (
+			url.origin !== window.location.origin ||
+			url.pathname !== "/desk/bitex-crm" ||
+			(!url.searchParams.has("crm_path") && !url.searchParams.has("crm_panel"))
+		) {
+			return;
+		}
+
+		event.preventDefault();
+		event.stopImmediatePropagation();
+		this.write_desk_url(url.searchParams, true);
+		this.sync_from_desk();
+	}
+
+	handle_popstate() {
+		if (frappe.get_route()?.[0] === "bitex-crm") {
+			this.sync_from_desk();
+		}
+	}
+
+	write_desk_url(options, push = false) {
+		const url = new URL(window.location.href);
+		url.pathname = "/desk/bitex-crm";
+		url.search = "";
+
+		for (const key of ["crm_path", "crm_panel", "settings_page", "sidebar"]) {
+			const value = options instanceof URLSearchParams ? options.get(key) : options?.[key];
+			if (value) url.searchParams.set(key, value);
+		}
+
+		window.history[push ? "pushState" : "replaceState"](
+			{ bitexCRM: true },
+			"",
+			`${url.pathname}${url.search}${url.hash}`
+		);
+		frappe.route_options = null;
+	}
+
 	post_to_crm(type, payload = {}) {
 		this.frame.contentWindow?.postMessage(
 			{
@@ -189,10 +257,9 @@ class BITEXCRMDeskPage {
 		}
 
 		this.current_crm_path = normalized_path;
-		frappe.route_options = {
+		this.write_desk_url({
 			crm_path: normalized_path,
 			sidebar: "BITEX CRM",
-		};
-		frappe.set_route("bitex-crm");
+		}, true);
 	}
 }
