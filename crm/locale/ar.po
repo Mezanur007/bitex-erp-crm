@@ -8207,6 +8207,9 @@ msgstr "BITEX CRM"
 msgid "BITEX CRM Dashboard"
 msgstr "لوحة معلومات BITEX CRM"
 
+msgid "BITEX CRM mobile"
+msgstr "تطبيق BITEX CRM للجوال"
+
 msgid "A product of BI Technology"
 msgstr "منتج من تطوير وملكية BI Technology"
 
