@@ -110,6 +110,8 @@ export function setupEmbeddedBridge() {
       const path = normalizeCRMPath(event.data.path)
       if (router.currentRoute.value.fullPath !== path) {
         await router.push(path)
+      } else {
+        notifyParent('navigation-complete', { path })
       }
       return
     }

@@ -19,6 +19,7 @@ class BITEXCRMDeskPage {
 		this.wrapper = wrapper;
 		this.frame_ready = false;
 		this.pending_panel = null;
+		this.pending_parent_navigation = null;
 		this.current_crm_path = null;
 
 		this.$shell = $('<div class="bitex-crm-frame-shell">').appendTo(this.page.body);
@@ -146,9 +147,14 @@ class BITEXCRMDeskPage {
 		}
 
 		if (this.frame_ready) {
-			this.post_to_crm("navigate", { path });
+			this.navigate_crm(path);
 			this.open_pending_panel();
 		}
+	}
+
+	navigate_crm(path) {
+		this.pending_parent_navigation = this.normalize_crm_path(path);
+		this.post_to_crm("navigate", { path: this.pending_parent_navigation });
 	}
 
 	handle_desk_link_click(event) {
@@ -239,17 +245,25 @@ class BITEXCRMDeskPage {
 
 		if (event.data.type === "ready") {
 			this.frame_ready = true;
-			this.post_to_crm("navigate", { path: this.current_crm_path || "/dashboard" });
+			this.navigate_crm(this.current_crm_path || "/dashboard");
 			this.open_pending_panel();
 			return;
 		}
 
 		if (event.data.type === "route-changed") {
-			this.update_desk_route(event.data.path);
+			const replace = this.pending_parent_navigation !== null;
+			this.update_desk_route(event.data.path, replace);
+			this.pending_parent_navigation = null;
+			return;
+		}
+
+		if (event.data.type === "navigation-complete") {
+			this.update_desk_route(event.data.path, true);
+			this.pending_parent_navigation = null;
 		}
 	}
 
-	update_desk_route(path) {
+	update_desk_route(path, replace = false) {
 		const normalized_path = this.normalize_crm_path(path);
 		const current_path = this.normalize_crm_path(this.get_route_option("crm_path"));
 		if (normalized_path === current_path || frappe.get_route()?.[0] !== "bitex-crm") {
@@ -260,6 +274,6 @@ class BITEXCRMDeskPage {
 		this.write_desk_url({
 			crm_path: normalized_path,
 			sidebar: "BITEX CRM",
-		}, true);
+		}, !replace);
 	}
 }
