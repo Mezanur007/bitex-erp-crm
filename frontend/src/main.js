@@ -24,8 +24,6 @@ import {
   FeatherIcon,
 } from 'frappe-ui'
 
-import { telemetryPlugin } from 'frappe-ui/frappe'
-
 let globalComponents = {
   Button,
   TextInput,
@@ -63,7 +61,10 @@ app.use(translationPlugin)
 for (let key in globalComponents) {
   app.component(key, globalComponents[key])
 }
-app.use(telemetryPlugin, { app_name: 'crm' })
+// BITEX CRM is deployed as a private application. The optional upstream Pulse
+// endpoint is disabled there and returns an HTML 403 response, which the
+// telemetry plugin attempts to parse as JSON. The existing useTelemetry calls
+// remain safe no-ops when the optional plugin is not installed.
 
 app.config.globalProperties.$dialog = createDialog
 

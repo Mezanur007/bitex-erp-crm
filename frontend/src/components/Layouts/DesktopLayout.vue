@@ -8,7 +8,13 @@
     </div>
     <AppSidebar v-else />
     <div class="flex-1 flex flex-col h-full overflow-auto bg-surface-white">
-      <AppHeader v-if="!isEmbeddedMode" />
+      <!--
+        LayoutHeader teleports every page action (Create, Refresh, Edit, …)
+        into #app-header.  The embedded Desk view still needs that target;
+        hiding AppHeader removed the actions while leaving the pages otherwise
+        usable.
+      -->
+      <AppHeader />
       <slot />
     </div>
     <GlobalModals />

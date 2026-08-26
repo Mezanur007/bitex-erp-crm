@@ -540,6 +540,14 @@ onMounted(async () => {
   })
 
   setUp(filteredSteps)
+
+  // Desk owns the embedded navigation. Do not let CRM onboarding open over
+  // every embedded list automatically; the Desk Help link can still open it
+  // explicitly through the message bridge.
+  if (isEmbeddedMode) {
+    showHelpModal.value = false
+    minimize.value = false
+  }
 })
 
 // help center
