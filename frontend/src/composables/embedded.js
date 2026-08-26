@@ -1,6 +1,6 @@
 import router from '@/router'
 import { activeSettingsPage, showSettings } from '@/composables/settings'
-import { notificationsStore, visible as notificationsVisible } from '@/stores/notifications'
+import { visible as notificationsVisible } from '@/stores/notifications'
 import {
   minimize,
   showHelpCenter,
@@ -72,13 +72,17 @@ function notifyParent(type, payload = {}) {
 }
 
 function openPanel(panel, settingsPage) {
+  showSettings.value = false
+  notificationsVisible.value = false
+  showHelpModal.value = false
+
   switch (panel) {
     case 'settings':
       if (settingsPage) activeSettingsPage.value = settingsPage
       showSettings.value = true
       break
     case 'notifications':
-      if (!notificationsVisible.value) notificationsStore().toggle()
+      notificationsVisible.value = true
       break
     case 'help':
       minimize.value = false
@@ -133,4 +137,3 @@ export function setupEmbeddedBridge() {
     removeAfterEach?.()
   })
 }
-
