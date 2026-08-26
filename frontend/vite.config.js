@@ -18,11 +18,11 @@ export default defineConfig(async ({ mode }) => {
         },
         manifest: {
           display: 'standalone',
-          name: 'CRM',
-          short_name: 'CRM',
+          name: 'BITEX CRM',
+          short_name: 'BITEX CRM',
           start_url: '/crm',
           description:
-            'Modern & 100% Open-source CRM tool to supercharge your sales operations',
+            'BITEX CRM by BI Technology',
           icons: [
             {
               src: '/assets/crm/manifest/manifest-icon-192.maskable.png',

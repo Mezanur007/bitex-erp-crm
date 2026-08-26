@@ -2,16 +2,16 @@
 	"private": true,
 	"type": "module",
 	"name": "crm",
-	"description": "Frappe CRM helps you work, not slow you down. Open-source, intuitive, and free from extra costs.",
+	"description": "BITEX CRM for BITEX ERP",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/frappe/crm.git"
+		"url": "git+https://github.com/Mezanur007/bitex-erp-crm.git"
 	},
-	"homepage": "https://frappe.io/crm",
-	"author": "B-IT Pvt. Ltd.",
+	"homepage": "https://b-it.co/en",
+	"author": "BI Technology",
 	"license": "GPL-3.0",
 	"bugs": {
-		"url": "https://github.com/frappe/crm/issues"
+		"url": "https://github.com/Mezanur007/bitex-erp-crm/issues"
 	},
 	"scripts": {
 		"postinstall": "cd frontend && yarn install --check-files",

@@ -1,8 +1,8 @@
 <template>
   <SettingsPage
     doctype="ERP CRM Settings"
-    :title="__('ERP Settings')"
-    :successMessage="__('ERP Settings Updated')"
+    :title="__('BITEX ERP Settings')"
+    :successMessage="__('BITEX ERP Settings Updated')"
     class="p-8"
   />
 </template>

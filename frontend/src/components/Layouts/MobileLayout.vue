@@ -1,8 +1,9 @@
 <template>
-  <div class="flex h-screen w-screen">
-    <MobileSidebar />
+  <div class="bitex-crm-layout flex h-screen w-screen">
+    <MobileSidebar v-if="!isEmbeddedMode" />
+    <AppSidebar v-else />
     <div class="flex h-full flex-1 flex-col overflow-auto bg-surface-white">
-      <MobileAppHeader />
+      <MobileAppHeader v-if="!isEmbeddedMode" />
       <slot />
     </div>
     <GlobalModals />
@@ -11,5 +12,7 @@
 <script setup>
 import MobileSidebar from '@/components/Mobile/MobileSidebar.vue'
 import MobileAppHeader from '@/components/Mobile/MobileAppHeader.vue'
+import AppSidebar from '@/components/Layouts/AppSidebar.vue'
 import GlobalModals from '@/components/Modals/GlobalModals.vue'
+import { isEmbeddedMode } from '@/composables/embedded'
 </script>

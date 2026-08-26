@@ -1,29 +1,29 @@
 <div align="center" markdown="1">
 
-<a href="https://frappe.io/products/crm">
-    <img src=".github/logo.svg" height="80" alt="Frappe CRM Logo">
+<a href="https://b-it.co/en">
+    <img src=".github/logo.svg" height="80" alt="BITEX CRM Logo">
 </a>
 
-<h1>Frappe CRM</h1>
+<h1>BITEX CRM</h1>
 
-**Simplify Sales, Amplify Relationships**
+**Customer relationship management for BITEX ERP**
 
-[![GitHub release (latest by date)](https://img.shields.io/github/v/release/frappe/crm)](https://github.com/frappe/crm/releases)
+[Website](https://b-it.co/en) · [BITEX Support](https://b-it.co/en/contact) · [Repository](https://github.com/Mezanur007/bitex-erp-crm)
 
 <div>
     <picture>
         <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/FrappeCRMHeroImage.png">
-        <img width="1402" alt="Frappe CRM Hero Image" src=".github/screenshots/FrappeCRMHeroImage.png">
+        <img width="1402" alt="BITEX CRM interface" src=".github/screenshots/FrappeCRMHeroImage.png">
     </picture>
 </div>
 
-[Live Demo](https://frappecrm-demo.frappe.cloud/api/method/crm.api.live_demo.login) - [Website](https://frappe.io/crm) - [Documentation](https://docs.frappe.io/crm)
-
 </div>
 
-## Frappe CRM
+## BITEX CRM
 
-Frappe CRM is a simple, affordable, open-source CRM tool designed for modern sales teams with unlimited users. Frappe CRM is crafted for providing a great user experience, packed with features for core CRM activities helping you build strong customer relationships while keeping things clean and organised.
+BITEX CRM is the customer relationship management application for BITEX ERP. It runs on the same Frappe site and provides controlled Deal-to-Customer and Deal-to-Quotation handoff without changing ERPNext accounting or ZATCA logic.
+
+This repository is based on the open-source [b-it-co/bitex-crm](https://github.com/b-it-co/bitex-crm) project. Upstream licenses and acknowledgements are retained.
 
 ### Motivation
 

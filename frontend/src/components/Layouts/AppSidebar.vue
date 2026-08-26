@@ -1,12 +1,14 @@
 <template>
   <div
     class="relative flex h-full flex-col justify-between transition-all duration-300 ease-in-out"
-    :class="isSidebarCollapsed ? 'w-12' : 'w-[220px]'"
+    :class="
+      isEmbeddedMode ? 'w-0' : isSidebarCollapsed ? 'w-12' : 'w-[220px]'
+    "
   >
-    <div class="p-2">
+    <div v-if="!isEmbeddedMode" class="p-2">
       <UserDropdown :isCollapsed="isSidebarCollapsed" />
     </div>
-    <div class="flex-1 overflow-y-auto">
+    <div v-if="!isEmbeddedMode" class="flex-1 overflow-y-auto">
       <div class="flex flex-col">
         <SidebarLink
           id="notifications-btn"
@@ -69,7 +71,7 @@
         </Section>
       </div>
     </div>
-    <div class="m-2 flex flex-col gap-1">
+    <div v-if="!isEmbeddedMode" class="m-2 flex flex-col gap-1">
       <div class="flex flex-col gap-2 mb-1">
         <SignupBanner
           v-if="isDemoSite"
@@ -140,7 +142,7 @@
       :afterSkipAll="() => capture('onboarding_steps_skipped')"
       :afterReset="(step) => capture('onboarding_step_reset_' + step)"
       :afterResetAll="() => capture('onboarding_steps_reset')"
-      docsLink="https://docs.frappe.io/crm"
+      docsLink="https://b-it.co/en/contact"
     />
     <IntermediateStepModal
       v-model="showIntermediateModal"
@@ -200,6 +202,7 @@ import router from '@/router'
 import { useStorage } from '@vueuse/core'
 import { useDemoData } from '@/composables/demoData'
 import { ref, reactive, computed, markRaw, onMounted } from 'vue'
+import { isEmbeddedMode } from '@/composables/embedded'
 
 const { getPinnedViews, getPublicViews } = viewsStore()
 const { toggle: toggleNotificationPanel } = notificationsStore()

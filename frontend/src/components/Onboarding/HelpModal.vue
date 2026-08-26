@@ -67,13 +67,13 @@ const __ = (...args) => window.__?.(...args) ?? args[0]
 
 const props = defineProps({
   appName: { type: String, default: 'frappecrm' },
-  title: { type: String, default: 'Frappe CRM' },
+  title: { type: String, default: 'BITEX CRM' },
   logo: { type: Object, required: true },
   afterSkip: { type: Function, default: () => {} },
   afterSkipAll: { type: Function, default: () => {} },
   afterReset: { type: Function, default: () => {} },
   afterResetAll: { type: Function, default: () => {} },
-  docsLink: { type: String, default: 'https://docs.frappe.io/crm' },
+  docsLink: { type: String, default: 'https://b-it.co/en/contact' },
 })
 
 const { syncStatus, resetAll, isOnboardingStepsCompleted } = useOnboarding(

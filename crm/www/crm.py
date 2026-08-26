@@ -1,6 +1,7 @@
 # GNU GPLv3 License. See license.txt
 
 import frappe
+from crm import __version__ as crm_version
 from frappe import _
 from frappe.integrations.frappe_providers.frappecloud_billing import is_fc_site
 from frappe.translate import get_messages_for_boot, get_translated_doctypes
@@ -15,7 +16,7 @@ def get_context():
 	from crm.api import check_app_permission
 
 	if not check_app_permission():
-		frappe.throw(_("You do not have permission to access CRM"), frappe.PermissionError)
+		frappe.throw(_("You do not have permission to access BITEX CRM"), frappe.PermissionError)
 
 	frappe.db.commit()
 	context = frappe._dict()
@@ -37,6 +38,7 @@ def get_context_for_dev():
 def get_boot():
 	return frappe._dict(
 		{
+			"crm_version": crm_version,
 			"frappe_version": frappe.__version__,
 			"default_route": get_default_route(),
 			"site_name": frappe.local.site,

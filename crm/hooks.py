@@ -1,23 +1,23 @@
 app_name = "crm"
-app_title = "CRM"
-app_publisher = "B-IT Pvt. Ltd."
-app_description = "Kick-ass Open Source CRM"
+app_title = "BITEX CRM"
+app_publisher = "BI Technology"
+app_description = "Customer relationship management for BITEX ERP"
 app_email = "shariq@frappe.io"
 app_license = "AGPLv3"
 app_icon_url = "/assets/crm/images/logo.svg"
-app_icon_title = "CRM"
-app_icon_route = "/crm"
+app_icon_title = "BITEX CRM"
+app_icon_route = "/desk/bitex-crm"
 
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 add_to_apps_screen = [
 	{
 		"name": "crm",
 		"logo": "/assets/crm/images/logo.svg",
-		"title": "CRM",
-		"route": "/crm",
+		"title": "BITEX CRM",
+		"route": "/desk/bitex-crm",
 		"has_permission": "crm.api.check_app_permission",
 	}
 ]
@@ -281,13 +281,6 @@ standard_dropdown_items = [
 		"label": "Settings",
 		"type": "Route",
 		"icon": "settings",
-		"route": "#",
-		"is_standard": 1,
-	},
-	{
-		"name1": "login_to_fc",
-		"label": "Login to Frappe Cloud",
-		"type": "Route",
 		"route": "#",
 		"is_standard": 1,
 	},

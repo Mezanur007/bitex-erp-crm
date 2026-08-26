@@ -84,7 +84,7 @@ const __ = (...args) => window.__?.(...args) ?? args[0]
 
 const props = defineProps({
   appName: { type: String, default: 'frappecrm' },
-  title: { type: String, default: 'Frappe CRM' },
+  title: { type: String, default: 'BITEX CRM' },
   logo: { type: Object, required: true },
   afterSkip: { type: Function, default: () => {} },
   afterSkipAll: { type: Function, default: () => {} },

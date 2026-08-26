@@ -7,6 +7,7 @@ import { initSocket } from './socket'
 import router from './router'
 import translationPlugin from './translation'
 import App from './App.vue'
+import { isEmbeddedMode } from './composables/embedded'
 
 import {
   FrappeUI,
@@ -43,6 +44,10 @@ function setDocumentDirection() {
 
   document.documentElement.setAttribute('lang', lang)
   document.documentElement.setAttribute('dir', direction)
+  document.documentElement.classList.toggle(
+    'bitex-crm-embedded',
+    isEmbeddedMode,
+  )
 }
 
 // create a pinia instance
