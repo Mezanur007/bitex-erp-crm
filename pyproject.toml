@@ -1,9 +1,9 @@
 [project]
 name = "crm"
 authors = [
-    { name = "B-IT Pvt. Ltd.", email = "shariq@frappe.io"}
+    { name = "BI Technology" }
 ]
-description = "Kick-ass Open Source CRM"
+description = "BITEX CRM for BITEX ERP"
 requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
@@ -72,6 +72,8 @@ indent-style = "tab"
 docstring-code-format = true
 
 [project.urls]
-Homepage = "https://frappe.io/crm"
-Repository = "https://github.com/frappe/crm.git"
-"Bug Reports" = "https://github.com/frappe/crm/issues"
+Homepage = "https://b-it.co/en"
+Repository = "https://github.com/Mezanur007/bitex-erp-crm"
+Support = "https://b-it.co/en/contact"
+Upstream = "https://github.com/b-it-co/bitex-crm"
+"Bug Reports" = "https://github.com/Mezanur007/bitex-erp-crm/issues"

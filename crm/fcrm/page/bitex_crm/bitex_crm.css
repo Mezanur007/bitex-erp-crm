@@ -1,0 +1,77 @@
+.bitex-crm-desk-page .page-body,
+.bitex-crm-desk-page .page-body .container,
+.bitex-crm-desk-page .layout-main-section-wrapper,
+.bitex-crm-desk-page .layout-main-section {
+	max-width: none !important;
+	width: 100% !important;
+}
+
+.bitex-crm-desk-page .page-body {
+	padding: 0 16px 16px;
+}
+
+.bitex-crm-frame-shell {
+	position: relative;
+	width: 100%;
+	height: calc(100dvh - 150px);
+	min-height: 560px;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, var(--border-color, #d8e5f5) 82%, #0a7cff 18%);
+	border-radius: 20px;
+	background: rgba(247, 251, 255, 0.96);
+	box-shadow: 0 18px 45px rgba(7, 95, 216, 0.12);
+}
+
+.bitex-crm-frame {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+	background: transparent;
+	opacity: 0;
+	transition: opacity 160ms ease;
+}
+
+.bitex-crm-frame-shell.is-loaded .bitex-crm-frame {
+	opacity: 1;
+}
+
+.bitex-crm-frame-loading {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	color: var(--text-muted, #64748b);
+	background: rgba(247, 251, 255, 0.96);
+	z-index: 1;
+}
+
+.bitex-crm-frame-shell.is-loaded .bitex-crm-frame-loading {
+	display: none;
+}
+
+[data-theme="dark"] .bitex-crm-frame-shell,
+[data-theme="dark"] .bitex-crm-frame-loading {
+	background: rgba(7, 17, 35, 0.96);
+}
+
+@media (max-width: 767px) {
+	.bitex-crm-desk-page .page-body {
+		padding: 0;
+	}
+
+	.bitex-crm-frame-shell {
+		height: calc(100dvh - 112px);
+		min-height: 480px;
+		border-radius: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bitex-crm-frame {
+		transition: none;
+	}
+}
+

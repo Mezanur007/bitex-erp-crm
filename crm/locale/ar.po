@@ -3689,7 +3689,8 @@ msgstr "التكامل غير مفعل"
 msgid "Integrations"
 msgstr "التكاملات"
 
-#: frontend/src/components/Settings/Settings.vue:207\nmsgctxt "FCRM"
+#: frontend/src/components/Settings/Settings.vue:207
+msgctxt "FCRM"
 msgid "Integrations"
 msgstr "التكاملات"
 
@@ -8161,10 +8162,7 @@ msgstr "⚠️ لم يتم العثور على بيانات للحقل الأص�
 msgid "⚠️ No row found for idx: {0} in parent field: {1}"
 msgstr "⚠️ لم يتم العثور على صف للفهرس: {0} في الحقل الأصلي: {1}"
 
-msgid "Automatically update \"Expected Deal Value\" based on the total value of associated products in a deal"
-msgstr "تحديث تلقائي لـ\"قيمة الصفقة المتوقعة\" بناءً على القيمة الإجمالية للمنتجات المرتبطة بالصفقة"
-
-msgid "Edit deal\'s mandatory fields layout"
+msgid "Edit deal's mandatory fields layout"
 msgstr "تعديل تخطيط الحقول الإلزامية للصفقة"
 
 msgid "From Number"
@@ -8182,17 +8180,11 @@ msgstr "تجميع حسب:"
 msgid "Invalid format. Try: 1h 30m 45s, 1:30:45, 90s"
 msgstr "تنسيق غير صالح. جرب: 1h 30m 45s, 1:30:45, 90s"
 
-msgid "It will make deal's \"Expected Closure Date\" & \"Expected Deal Value\" mandatory to get accurate forecasting insights"
-msgstr "سيجعل \"تاريخ الإغلاق المتوقع\" و\"قيمة الصفقة المتوقعة\" إلزاميين للحصول على توقعات دقيقة"
-
 msgid "Less than"
 msgstr "أقل من"
 
 msgid "Less than or equal to"
 msgstr "أقل من أو يساوي"
-
-msgid "Lost Notes are required when Lost Reason is \"Other\""
-msgstr "ملاحظات الخسارة مطلوبة عندما يكون سبب الخسارة \"أخرى\""
 
 msgid "Reload Columns"
 msgstr "إعادة تحميل الأعمدة"
@@ -8208,3 +8200,42 @@ msgstr "يمكنك الحصول على مفتاح الوصول الخاص بك �
 
 msgid "email already exists"
 msgstr "البريد الإلكتروني موجود بالفعل"
+
+msgid "BITEX CRM"
+msgstr "BITEX CRM"
+
+msgid "BITEX CRM Dashboard"
+msgstr "لوحة معلومات BITEX CRM"
+
+msgid "BITEX CRM mobile"
+msgstr "تطبيق BITEX CRM للجوال"
+
+msgid "A product of BI Technology"
+msgstr "منتج من تطوير وملكية BI Technology"
+
+msgid "BITEX Support"
+msgstr "دعم BITEX"
+
+msgid "BITEX ERP"
+msgstr "BITEX ERP"
+
+msgid "BITEX ERP Settings"
+msgstr "إعدادات BITEX ERP"
+
+msgid "BITEX ERP Settings Updated"
+msgstr "تم تحديث إعدادات BITEX ERP"
+
+msgid "Loading BITEX CRM…"
+msgstr "جارٍ تحميل BITEX CRM…"
+
+msgid "You do not have permission to access BITEX CRM"
+msgstr "ليس لديك إذن للوصول إلى BITEX CRM"
+
+msgid "You are not permitted to access BITEX CRM resources."
+msgstr "غير مسموح لك بالوصول إلى موارد BITEX CRM."
+
+msgid "BITEX ERP is not installed in the current site"
+msgstr "BITEX ERP غير مثبت في الموقع الحالي"
+
+msgid "BITEX ERP is not integrated with BITEX CRM"
+msgstr "BITEX ERP غير متكامل مع BITEX CRM"

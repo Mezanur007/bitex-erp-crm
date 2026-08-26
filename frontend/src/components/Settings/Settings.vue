@@ -204,7 +204,7 @@ const tabs = computed(() => {
           condition: () => isWhatsappInstalled.value && isManager(),
         },
         {
-          label: __('ERP'),
+          label: __('BITEX ERP'),
           icon: ERPIcon,
           component: markRaw(ERPSettings),
           condition: () => isManager(),

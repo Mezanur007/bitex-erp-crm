@@ -8,7 +8,7 @@ def get_session_role_flags():
 	roles = set(frappe.get_roles())
 
 	if not roles.intersection(set(CRM_ALLOWED_ROLES)):
-		frappe.throw(_("You are not permitted to access CRM resources."), frappe.PermissionError)
+		frappe.throw(_("You are not permitted to access BITEX CRM resources."), frappe.PermissionError)
 
 	return {
 		"is_system_manager": "System Manager" in roles,

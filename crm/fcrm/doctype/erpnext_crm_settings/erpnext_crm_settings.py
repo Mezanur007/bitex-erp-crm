@@ -40,7 +40,7 @@ class ERPCRMSettings(Document):
 	def validate_if_erpnext_installed(self):
 		if not self.is_erpnext_in_different_site:
 			if "erpnext" not in frappe.get_installed_apps():
-				frappe.throw(_("ERP is not installed in the current site"))
+				frappe.throw(_("BITEX ERP is not installed in the current site"))
 
 	def add_quotation_to_option(self):
 		if not self.is_erpnext_in_different_site:
@@ -128,7 +128,7 @@ def get_erpnext_site_client(erpnext_crm_settings):
 def get_customer_link(crm_deal: str):
 	erpnext_crm_settings = frappe.get_single("ERP CRM Settings")
 	if not erpnext_crm_settings.enabled:
-		frappe.throw(_("ERP is not integrated with the CRM"))
+		frappe.throw(_("BITEX ERP is not integrated with BITEX CRM"))
 
 	if not erpnext_crm_settings.is_erpnext_in_different_site:
 		customer = frappe.db.exists("Customer", {"crm_deal": crm_deal})
@@ -160,7 +160,7 @@ def get_customer_link(crm_deal: str):
 def get_quotation_url(crm_deal: str, organization: str | None = None):
 	erpnext_crm_settings = frappe.get_single("ERP CRM Settings")
 	if not erpnext_crm_settings.enabled:
-		frappe.throw(_("ERP is not integrated with the CRM"))
+		frappe.throw(_("BITEX ERP is not integrated with BITEX CRM"))
 
 	contact = get_contact(crm_deal)
 	address = get_organization_address(organization)

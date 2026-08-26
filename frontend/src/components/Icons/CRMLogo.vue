@@ -2,17 +2,46 @@
   <svg
     width="300"
     height="300"
-    viewBox="0 0 300 300"
+    viewBox="0 0 54 54"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="BITEX CRM"
   >
-    <path
-      d="M214.286 0H85.7143C38.3756 0 0 38.3756 0 85.7143V214.286C0 261.624 38.3756 300 85.7143 300H214.286C261.624 300 300 261.624 300 214.286V85.7143C300 38.3756 261.624 0 214.286 0Z"
-      fill="#EF0BF5"
+    <defs>
+      <linearGradient
+        id="bitex-crm-component-bg"
+        x1="7"
+        y1="5"
+        x2="47"
+        y2="49"
+        gradientUnits="userSpaceOnUse"
+      >
+        <stop stop-color="#075FD8" />
+        <stop offset=".52" stop-color="#0A7CFF" />
+        <stop offset="1" stop-color="#27B4F5" />
+      </linearGradient>
+    </defs>
+    <rect
+      x="1"
+      y="1"
+      width="52"
+      height="52"
+      rx="17"
+      fill="url(#bitex-crm-component-bg)"
+      stroke="#FFFFFF"
+      stroke-opacity=".46"
     />
-    <path
-      d="M64.2141 90.301V111.862H214.339V140.214L160.187 193.146V208.993L139.705 208.885V193.146L85.6605 140.214H64.2141V149.269L118.259 202.202V230.23L181.634 230.769V202.202L235.786 149.269V90.301H64.2141Z"
-      fill="white"
-    />
+    <g
+      stroke="#FFFFFF"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <circle cx="21" cy="21" r="5" />
+      <circle cx="35" cy="23" r="4" />
+      <path d="M11 39c1-7 19-7 20 0m1-9c6 0 10 3 11 8" />
+      <path d="M36 12h8v7h-4l-3 3v-3h-1v-7Z" />
+    </g>
   </svg>
 </template>

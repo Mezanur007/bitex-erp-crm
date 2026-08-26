@@ -153,7 +153,7 @@
               }}
               <a
                 class="font-medium underline"
-                href="https://docs.frappe.io/crm/assignment-rule"
+                href="https://b-it.co/en/contact"
                 target="_blank"
                 >{{ __('Learn about conditions') }}</a
               >
@@ -233,7 +233,7 @@
               }}
               <a
                 class="font-medium underline"
-                href="https://docs.frappe.io/crm/assignment-rule"
+                href="https://b-it.co/en/contact"
                 target="_blank"
                 >{{ __('Learn about conditions') }}</a
               >
